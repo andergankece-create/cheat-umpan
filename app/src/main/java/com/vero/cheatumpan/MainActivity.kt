@@ -13,7 +13,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         val ll = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            padding = 40
+            setPadding(40, 40, 40, 40)
             setBackgroundColor(0xFF0D1117.toInt())
         }
         val title = TextView(this).apply {
