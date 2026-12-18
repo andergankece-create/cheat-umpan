@@ -46,7 +46,15 @@ class MainActivity : Activity() {
                 }
             }
         }
-        ll.addView(title); ll.addView(sub); ll.addView(btnActivate); ll.addView(btnAdmin)
+        val btnStop = Button(this).apply {
+            text = "Matikan Mod"
+            setOnClickListener {
+                stopService(Intent(this@MainActivity, UmpanService::class.java))
+                Toast.makeText(this@MainActivity, "Mod dimatikan", Toast.LENGTH_SHORT).show()
+            }
+        }
+        ll.addView(title); ll.addView(sub)
+        ll.addView(btnActivate); ll.addView(btnAdmin); ll.addView(btnStop)
         setContentView(ll)
     }
 }
