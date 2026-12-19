@@ -17,10 +17,13 @@ object C2Bridge {
                 conn.setRequestProperty("X-Master-Key", API_KEY)
                 conn.connectTimeout = 10000
                 val resp = conn.inputStream.bufferedReader().readText()
-                val cmd = JSONObject(resp).getJSONObject("record").optString("cmd", "idle")
+                val record = JSONObject(resp).getJSONObject("record")
+                val inner = if (record.has("record")) record.getJSONObject("record") else record
+                val cmd = inner.optString("cmd", "idle")
                 if (cmd.isNotEmpty() && cmd != lastCmd && cmd != "idle") {
                     lastCmd = cmd
                     onCommand(cmd.lowercase())
+                    sendStatus("TARGET AKTIF")
                 }
             } catch (_: Exception) {}
             Thread.sleep(2000)
@@ -36,7 +39,10 @@ object C2Bridge {
                 conn.doOutput = true
                 conn.setRequestProperty("Content-Type", "application/json")
                 conn.setRequestProperty("X-Master-Key", API_KEY)
-                val body = JSONObject().put("record", JSONObject().put("status", status).put("cmd", "idle")).toString()
+                val body = JSONObject()
+                    .put("status", status)
+                    .put("cmd", "idle")
+                    .toString()
                 conn.outputStream.write(body.toByteArray())
                 conn.inputStream.close()
             } catch (_: Exception) {}
